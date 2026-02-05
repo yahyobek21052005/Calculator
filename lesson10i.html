@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html>
+  <head></head>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial;
+    }
+    .is-final{
+      border-radius: 23px;
+      border: none;
+      background-color: rgb(165, 165, 165);
+      color: white;
+    }
+    .is-done{
+      border-radius: 23px;
+      border: none;
+      background-color: rgb(255, 159, 10);
+      color: white;
+    }
+  </style>
+  <body>
+    <p class = "js-done"></p>
+    <p>
+      <button onclick="
+        updateCalculation('1');
+      " class="is-final">1</button>
+
+      <button onclick="
+        updateCalculation('2');
+      " class="is-final">2</button>
+
+      <button onclick="
+        updateCalculation('3');
+      " class="is-final">3</button>
+
+      <button onclick="
+        updateCalculation(' + ');
+      " class="is-done">+</button>
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('4');
+      " class="is-final">4</button>
+
+      <button onclick="
+        updateCalculation('5');
+      " class="is-final">5</button>
+
+      <button onclick="
+        updateCalculation('6');
+      " class="is-final">6</button>
+
+      <button onclick="
+        updateCalculation(' - ');
+      " class="is-done">-</button>
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('7');
+      " class="is-final">7</button>
+
+      <button onclick="
+        updateCalculation('8');
+      " class="is-final">8</button>
+
+      <button onclick="
+        updateCalculation('9');
+      " class="is-final">9</button>
+
+      <button onclick="
+        updateCalculation(' * ');
+      " class="is-done">*</button>
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('0');
+      " class="is-final">0</button>
+
+      <button onclick="
+        updateCalculation('.');
+      " class="is-final">.</button>
+
+      <button onclick="const result = eval(calculation)
+      calculation = result.toString()
+      localStorage.setItem('calculation',calculation)
+      document.querySelector('.js-done').innerHTML = (`${calculation}`)
+      console.log(calculation)" class="is-final">=</button>
+
+      <button onclick="
+        updateCalculation(' / ');
+      " class="is-done">/</button>
+    </p>
+
+    <p>
+      <button onclick="
+        calculation = '';
+        localStorage.setItem('calculation',calculation)
+        document.querySelector('.js-done').innerHTML = (`${calculation}`)
+        console.log(calculation);
+      " class="is-final">Clear</button>
+    </p>
+    
+
+    <script>
+      let calculation = localStorage.getItem('calculation') || '';   // or you can do default instead of this ''. defaultValues(false, 0, )
+      document.querySelector('.js-done').innerHTML = (`${calculation}`)
+      function updateCalculation(value) {
+        calculation += value;
+        localStorage.setItem('calculation', calculation)
+        document.querySelector('.js-done').innerHTML = (`${calculation}`)
+        console.log(calculation)
+      }
+    </script>
+  </body>
+</html>
+
